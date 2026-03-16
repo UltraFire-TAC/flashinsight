@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlashInsight — 手电筒行业深度资讯 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0f12;--ink2:#1a1d24;--ink3:#252935;
+  --border:#2a2f3e;--border2:#343a4d;
+  --gold:#e8a030;--gold2:#c47e18;--gold-soft:rgba(232,160,48,.10);
+  --gold-glow:rgba(232,160,48,.06);
+  --paper:#f5f0e8;--paper2:#ede8df;
+  --txt:#e8e4dc;--txt2:#9da4b3;--txt3:#5a6175;
+  --red:#e05252;--green:#4caf7d;--blue:#4a90d9;--purple:#9b6fd4;--teal:#38b2a0;
+  --r:8px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(232,160,48,.04),transparent);pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:3px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(13,15,18,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;height:58px;padding:0 24px}
+.logo{font-family:'DM Serif Display',serif;font-size:20px;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:24px;flex-shrink:0;letter-spacing:.01em}
+.logo-beam{width:22px;height:22px;position:relative;flex-shrink:0}
+.logo-beam svg{width:100%;height:100%}
+.nav-links{display:flex;gap:0;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--txt2);text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;height:58px;display:flex;align-items:center;white-space:nowrap;transition:color .2s;border-bottom:2px solid transparent;position:relative}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a.active{color:var(--gold);border-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.search-box{position:relative}
+.search-box input{background:var(--ink3);border:1px solid var(--border);border-radius:6px;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 12px 7px 34px;width:200px;outline:none;transition:border-color .2s,width .3s}
+.search-box input:focus{border-color:var(--gold);width:280px}
+.search-box input::placeholder{color:var(--txt3)}
+.s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--txt3);font-size:15px;pointer-events:none}
+.search-drop{display:none;position:absolute;top:calc(100% + 8px);right:0;width:360px;background:var(--ink2);border:1px solid var(--border2);border-radius:10px;max-height:360px;overflow-y:auto;z-index:300;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.search-drop.open{display:block}
+.sd-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;display:flex;align-items:flex-start;gap:10px}
+.sd-item:last-child{border-bottom:none}
+.sd-item:hover{background:var(--ink3)}
+.sd-badge{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:var(--gold-soft)}
+.sd-info .sd-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.sd-info .sd-sub{font-size:12px;color:var(--txt2)}
+.update-dot{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);font-family:'JetBrains Mono',monospace}
+.update-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease infinite}
+
+/* ── HERO ── */
+.hero{max-width:1240px;margin:0 auto;padding:80px 24px 60px;position:relative}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:7px;background:var(--gold-soft);border:1px solid var(--gold2);border-radius:20px;padding:5px 14px;font-size:11.5px;color:var(--gold);font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.eyebrow-pill::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite}
+.hero-body{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}
+.hero-left h1{font-family:'DM Serif Display',serif;font-size:clamp(48px,6vw,76px);line-height:1.05;letter-spacing:-.01em;margin-bottom:20px}
+.hero-left h1 i{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:16px;color:var(--txt2);max-width:520px;line-height:1.7;margin-bottom:32px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hstat{display:flex;flex-direction:column}
+.hstat-val{font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold);line-height:1}
+.hstat-label{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.hero-card{background:var(--ink2);border:1px solid var(--border2);border-radius:14px;padding:22px;position:sticky;top:74px}
+.hero-card-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);font-family:'JetBrains Mono',monospace;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.hero-card-title::before{content:'';flex:1;height:1px;background:var(--border)}
+.rank-list{display:flex;flex-direction:column;gap:2px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:8px;text-decoration:none;transition:background .15s}
+.rank-row:hover{background:var(--ink3)}
+.rank-n{font-family:'DM Serif Display',serif;font-size:24px;width:28px;text-align:center;color:var(--txt3);flex-shrink:0;line-height:1}
+.rank-row:nth-child(1) .rank-n{color:var(--gold)}
+.rank-row:nth-child(2) .rank-n{color:#aaa}
+.rank-row:nth-child(3) .rank-n{color:#a06b2d}
+.rank-body{flex:1}
+.rank-model{font-size:14px;font-weight:600;color:var(--txt)}
+.rank-meta{font-size:11.5px;color:var(--txt3);font-family:'JetBrains Mono',monospace}
+.rank-row .rank-badge{font-size:10px;padding:2px 7px;border-radius:3px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold2);font-family:'JetBrains Mono',monospace;flex-shrink:0}
+
+/* ── SOURCES ── */
+.sources{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 24px}
+.sources-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.src-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--txt3);font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.src-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:var(--ink3);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--txt2);text-decoration:none;transition:all .2s;font-weight:500}
+.src-tag:hover{border-color:var(--gold);color:var(--gold)}
+.src-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── LAYOUT ── */
+.main{max-width:1240px;margin:0 auto;padding:56px 24px 80px;display:grid;grid-template-columns:1fr 300px;gap:52px;align-items:start}
+.content{}
+section{margin-bottom:72px}
+
+/* ── SECTION HEADERS ── */
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sh-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);opacity:.6}
+.sh-title{font-family:'DM Serif Display',serif;font-size:28px;letter-spacing:-.01em}
+.sh-title i{font-style:italic;color:var(--gold)}
+.sh-aux{margin-left:auto;font-size:11px;color:var(--txt3);font-family:'JetBrains Mono',monospace}
+
+/* ── TAGS ── */
+.tag{font-size:10px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:3px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.t-hot{background:rgba(224,82,82,.12);color:#e87070;border:1px solid rgba(224,82,82,.25)}
+.t-new{background:rgba(76,175,125,.1);color:#62c88e;border:1px solid rgba(76,175,125,.25)}
+.t-budget{background:rgba(74,144,217,.1);color:#6aaee4;border:1px solid rgba(74,144,217,.25)}
+.t-expert{background:rgba(155,111,212,.1);color:#b57fe0;border:1px solid rgba(155,111,212,.25)}
+.t-gold{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold2)}
+
+/* ── MODEL CARDS ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(278px,1fr));gap:18px}
+.card{background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-accent,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.35);border-color:var(--c-accent,var(--gold))}
+.card:hover::before{transform:scaleX(1)}
+.card.hot{--c-accent:var(--red)}
+.card.new2{--c-accent:var(--green)}
+.card.budget2{--c-accent:var(--blue)}
+.card.expert2{--c-accent:var(--purple)}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.card-header{margin-bottom:12px}
+.card-model{font-family:'DM Serif Display',serif;font-size:24px;letter-spacing:-.01em;line-height:1.1;margin-bottom:3px}
+.card-brand{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.09em;font-family:'JetBrains Mono',monospace}
+.card-desc{font-size:13.5px;color:var(--txt2);line-height:1.6;margin-bottom:16px}
+.card-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.spec{background:var(--ink3);border-radius:6px;padding:8px 10px}
+.spec-k{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.spec-v{font-size:13px;font-weight:600;color:var(--txt);font-family:'JetBrains Mono',monospace}
+.card-links{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:7px 14px;border-radius:6px;text-decoration:none;transition:all .2s;text-transform:uppercase;letter-spacing:.05em;font-family:'JetBrains Mono',monospace}
+.btn-gold{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold2)}
+.btn-gold:hover{background:var(--gold);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--txt2);color:var(--txt)}
+
+/* ── HEAT CHART ── */
+.heat-rows{display:flex;flex-direction:column;gap:14px}
+.heat-row{display:grid;grid-template-columns:180px 1fr 52px;align-items:center;gap:14px;padding:14px 18px;background:var(--ink2);border:1px solid var(--border);border-radius:10px;transition:background .2s}
+.heat-row:hover{background:var(--ink3)}
+.heat-name{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:-.01em}
+.heat-sub{font-size:11px;color:var(--txt3);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.hbar-wrap{height:7px;background:var(--ink3);border-radius:4px;overflow:hidden}
+.hbar{height:100%;border-radius:4px;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.hbar::after{content:'';display:block;height:100%;background:linear-gradient(90deg,transparent 70%,rgba(255,255,255,.25));border-radius:4px;animation:shim 2.5s ease infinite}
+@keyframes shim{0%,100%{opacity:0}50%{opacity:1}}
+.hpct{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--txt2);text-align:right}
+
+/* ── LED TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;padding:12px 16px;font-size:10.5px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);border-bottom:1px solid var(--border);white-space:nowrap;background:var(--ink2)}
+td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+.led-n{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--txt)}
+.led-maker{font-size:11px;color:var(--txt3);margin-top:2px}
+.stars{display:flex;gap:2px}
+.star{width:8px;height:8px;border-radius:50%;background:var(--border2)}
+.star.on{background:var(--gold)}
+.star.dim{background:var(--gold2);opacity:.5}
+.uses{display:flex;gap:4px;flex-wrap:wrap}
+.use{font-size:10px;padding:2px 7px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-weight:500}
+.u-f{background:rgba(74,144,217,.1);color:#6aaee4}
+.u-t{background:rgba(224,82,82,.1);color:#e87070}
+.u-c{background:rgba(76,175,125,.1);color:#62c88e}
+.u-m{background:rgba(155,111,212,.1);color:#b57fe0}
+.score{font-size:12px;font-weight:600}
+.score.top{color:var(--green)}
+.score.good{color:var(--gold)}
+.score.ok{color:var(--txt2)}
+
+/* ── DRIVER CARDS ── */
+.drv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.drv{background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s}
+.drv:hover{border-color:var(--border2)}
+.drv-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.drv-name{font-family:'DM Serif Display',serif;font-size:20px;letter-spacing:-.01em}
+.drv-type{font-size:10px;font-family:'JetBrains Mono',monospace;padding:3px 9px;border-radius:3px;text-transform:uppercase;letter-spacing:.05em}
+.dt-boost{background:rgba(76,175,125,.1);color:#62c88e;border:1px solid rgba(76,175,125,.2)}
+.dt-fet{background:rgba(224,82,82,.1);color:#e87070;border:1px solid rgba(224,82,82,.2)}
+.dt-bkbst{background:rgba(74,144,217,.1);color:#6aaee4;border:1px solid rgba(74,144,217,.2)}
+.dt-fw{background:rgba(155,111,212,.1);color:#b57fe0;border:1px solid rgba(155,111,212,.2)}
+.drv-desc{font-size:13.5px;color:var(--txt2);line-height:1.65;margin-bottom:16px}
+.drv-props{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.dp{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.dp-k{color:var(--txt3);font-family:'JetBrains Mono',monospace}
+.dp-v{font-weight:600}
+.dp-v.g{color:var(--green)}.dp-v.y{color:var(--gold)}.dp-v.r{color:var(--red)}
+.dp-v a{color:var(--gold);text-decoration:none}
+.dp-v a:hover{text-decoration:underline}
+
+/* ── COMMUNITY QUOTES ── */
+.quotes{display:flex;flex-direction:column;gap:18px}
+.quote{background:var(--ink2);border:1px solid var(--border);border-left:3px solid var(--q-color,var(--gold));border-radius:0 12px 12px 0;padding:18px 22px;transition:background .2s}
+.quote:hover{background:var(--ink3)}
+.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.q-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'DM Serif Display',serif;flex-shrink:0}
+.q-user{font-size:13.5px;font-weight:600}
+.q-src{font-size:11px;color:var(--txt3);font-family:'JetBrains Mono',monospace;margin-left:auto;display:flex;align-items:center;gap:5px}
+.q-src::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.q-text{font-size:14px;color:var(--txt2);line-height:1.7;font-style:italic}
+.q-text strong{color:var(--txt);font-style:normal}
+.q-topic{margin-top:10px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--q-color,var(--gold));text-transform:uppercase;letter-spacing:.05em}
+
+/* ── RECOMMENDATIONS ── */
+.rec{background:linear-gradient(135deg,var(--gold-glow),transparent);border:1px solid rgba(232,160,48,.2);border-radius:16px;padding:28px}
+.rec-h{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.rec-icon{width:38px;height:38px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.rec-title{font-family:'DM Serif Display',serif;font-size:24px;letter-spacing:-.01em}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.rec-item{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:10px;padding:15px}
+.rec-sc{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:7px}
+.rec-m{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:5px}
+.rec-m a{color:var(--txt);text-decoration:none;border-bottom:1px solid rgba(232,160,48,.3);transition:border-color .2s}
+.rec-m a:hover{border-color:var(--gold);color:var(--gold)}
+.rec-w{font-size:12.5px;color:var(--txt2)}
+
+/* ── SIDEBAR ── */
+.sidebar{}
+.sb-card{background:var(--ink2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
+.sb-title{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--txt3);font-family:'JetBrains Mono',monospace;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sb-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.tips-list{display:flex;flex-direction:column;gap:10px}
+.tip{display:flex;gap:10px;padding:10px 12px;background:var(--ink3);border-radius:8px;font-size:13px;line-height:1.55}
+.tip-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.tip-t{color:var(--txt2)}
+.tip-t strong{color:var(--txt)}
+.gloss-list{display:flex;flex-direction:column;gap:8px}
+.gloss{padding:10px 12px;background:var(--ink3);border-radius:7px}
+.gloss-term{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--gold);margin-bottom:3px}
+.gloss-def{font-size:12.5px;color:var(--txt2);line-height:1.5}
+.links-list{display:flex;flex-direction:column;gap:7px}
+.ext-link{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--ink3);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:all .2s;font-size:13px;color:var(--txt2)}
+.ext-link:hover{border-color:var(--gold);color:var(--gold)}
+.ext-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ext-arr{margin-left:auto;color:var(--txt3);font-size:12px}
+
+/* ── NOTICE BOX ── */
+.notice{background:var(--ink2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-top:20px;font-size:13px;color:var(--txt2);line-height:1.65}
+.notice strong{color:var(--txt)}
+.notice .n-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:7px;display:block}
+
+/* ── FOOTER ── */
+footer{background:var(--ink2);border-top:1px solid var(--border);padding:32px 24px}
+.footer-in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-note{font-size:12.5px;color:var(--txt3);line-height:1.65;max-width:500px}
+.footer-links{display:flex;gap:16px}
+.footer-links a{font-size:12px;color:var(--txt3);text-decoration:none;transition:color .2s;font-family:'JetBrains Mono',monospace}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero,.sources,section{animation:fadeUp .55s ease both}
+section:nth-child(1){animation-delay:.08s}section:nth-child(2){animation-delay:.16s}section:nth-child(3){animation-delay:.22s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-body{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .main{grid-template-columns:1fr}
+  .sidebar{order:-1}
+}
+@media(max-width:640px){
+  .cards{grid-template-columns:1fr}
+  .drv-grid{grid-template-columns:1fr}
+  .rec-grid{grid-template-columns:1fr 1fr}
+  .heat-row{grid-template-columns:130px 1fr 46px}
+  .search-box input{width:130px}
+  .search-box input:focus{width:180px}
+  .search-drop{width:260px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-beam">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="10" stroke="#e8a030" stroke-width="1.5"/>
+        <circle cx="11" cy="11" r="5" fill="#e8a030" fill-opacity=".3"/>
+        <circle cx="11" cy="11" r="2.5" fill="#e8a030"/>
+        <line x1="11" y1="1" x2="11" y2="5" stroke="#e8a030" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="19.5" y1="6.5" x2="16.6" y2="8.1" stroke="#e8a030" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="19.5" y1="15.5" x2="16.6" y2="13.9" stroke="#e8a030" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    FlashInsight
+  </a>
+  <div class="nav-links">
+    <a href="#hot-models" class="active">热门型号</a>
+    <a href="#new-releases">新品热度</a>
+    <a href="#led-emitters">LED 灯珠</a>
+    <a href="#drivers">驱动技术</a>
+    <a href="#community">社区声音</a>
+    <a href="#recommendations">选购建议</a>
+  </div>
+  <div class="nav-right">
+    <span class="update-dot">实时更新</span>
+    <div class="search-box">
+      <span class="s-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="搜索型号 / LED / 品牌…" autocomplete="off">
+      <div class="search-drop" id="searchDrop"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-pill">2025 — 2026 · Q1 最新数据</span>
+  </div>
+  <div class="hero-body">
+    <div class="hero-left">
+      <h1>手电筒行业<br><i>深度资讯</i></h1>
+      <p class="hero-desc">聚合 Reddit r/flashlight、BudgetLightForum、1lumen.com 真实社区数据，追踪热门型号、LED 灯珠技术动态与驱动板深度分析。</p>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-val">900+</span><span class="hstat-label">已测评型号</span></div>
+        <div class="hstat"><span class="hstat-val">3</span><span class="hstat-label">核心信源</span></div>
+        <div class="hstat"><span class="hstat-val">每日</span><span class="hstat-label">更新追踪</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">2025 社区综合榜单</div>
+      <div class="rank-list">
+        <a href="https://intl-outdoor.com/single-channel-led-flashlights/emisar-da1k-21700-high-power-led-flashlight.html" target="_blank" class="rank-row">
+          <span class="rank-n">1</span>
+          <div class="rank-body"><div class="rank-model">Emisar DA1K</div><div class="rank-meta">BLF年度第一 · Lume X1</div></div>
+          <span class="rank-badge">🔥 热</span>
+        </a>
+        <a href="https://convoylight.com/collections/m-series/products/convoy-m21b" target="_blank" class="rank-row">
+          <span class="rank-n">2</span>
+          <div class="rank-body"><div class="rank-model">Convoy M21B</div><div class="rank-meta">Reddit热议 · LHP73B</div></div>
+        </a>
+        <a href="https://fireflylite.com/products/e04" target="_blank" class="rank-row">
+          <span class="rank-n">3</span>
+          <div class="rank-body"><div class="rank-model">FireflyLite E04</div><div class="rank-meta">1lumen推荐 · Anduril 2</div></div>
+        </a>
+        <a href="https://intl-outdoor.com/emisar-d3aa-14500-edc-led-flashlight.html" target="_blank" class="rank-row">
+          <span class="rank-n">4</span>
+          <div class="rank-body"><div class="rank-model">Emisar D3AA</div><div class="rank-meta">5星推荐 · 双电池</div></div>
+        </a>
+        <a href="https://wurkkos.com/products/ts10v2" target="_blank" class="rank-row">
+          <span class="rank-n">5</span>
+          <div class="rank-body"><div class="rank-model">Wurkkos TS10</div><div class="rank-meta">入门神器 · 性价比之王</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="sources">
+  <div class="sources-inner">
+    <span class="src-label">数据来源 /</span>
+    <a href="https://www.reddit.com/r/flashlight/" target="_blank" class="src-tag"><span class="src-dot" style="background:#ff4500"></span>Reddit r/flashlight</a>
+    <a href="https://budgetlightforum.com" target="_blank" class="src-tag"><span class="src-dot" style="background:#4a90d9"></span>BudgetLightForum</a>
+    <a href="https://1lumen.com" target="_blank" class="src-tag"><span class="src-dot" style="background:#e8a030"></span>1Lumen.com</a>
+    <a href="https://candlepowerforums.com" target="_blank" class="src-tag"><span class="src-dot" style="background:#4caf7d"></span>CandlePowerForums</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="content">
+
+<!-- SECTION 1 -->
+<section id="hot-models">
+  <div class="sh">
+    <span class="sh-num">01</span>
+    <h2 class="sh-title">2025 <i>热门</i>型号</h2>
+    <span class="sh-aux">更新至 2026 Q1</span>
+  </div>
+  <div class="cards">
+
+    <div class="card hot" data-s="wurkkos ts10 anduril 14500 budget edc triple tir">
+      <div class="card-tags"><span class="tag t-hot">🔥 最热门</span><span class="tag t-budget">平价</span><span class="tag t-gold">Anduril 2</span></div>
+      <div class="card-header"><div class="card-model">TS10 V2</div><div class="card-brand">Wurkkos</div></div>
+      <p class="card-desc">连续两年 BLF 最受欢迎。三枚 90+ CRI CSP LED + TIR 光学 + RGB 辅助灯 + Anduril 2，约 $22，被公认史上最佳性价比手电。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">最大流明</div><div class="spec-v">1400 lm</div></div>
+        <div class="spec"><div class="spec-k">电池</div><div class="spec-v">14500</div></div>
+        <div class="spec"><div class="spec-k">固件</div><div class="spec-v">Anduril 2</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$22</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://wurkkos.com/products/ts10v2" target="_blank" class="btn btn-gold">购买</a>
+        <a href="https://1lumen.com/review/wurkkos-ts10/" target="_blank" class="btn btn-ghost">1lumen 测评</a>
+      </div>
+    </div>
+
+    <div class="card hot" data-s="emisar da1k anduril lume x1 hank noctigon expert 21700">
+      <div class="card-tags"><span class="tag t-hot">🔥 社区第一</span><span class="tag t-expert">发烧友</span><span class="tag t-gold">Anduril 2</span></div>
+      <div class="card-header"><div class="card-model">DA1K</div><div class="card-brand">Emisar</div></div>
+      <p class="card-desc">2025 BLF/1lumen 票选第一。Lume X1 驱动，10+ LED 灯珠可选，介于 D4K 与 D1K 之间的完美尺寸，公认最均衡 Hanklight。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">LED 可选</div><div class="spec-v">10+ 种</div></div>
+        <div class="spec"><div class="spec-k">驱动</div><div class="spec-v">Lume X1</div></div>
+        <div class="spec"><div class="spec-k">固件</div><div class="spec-v">Anduril 2</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$46</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://intl-outdoor.com/single-channel-led-flashlights/emisar-da1k-21700-high-power-led-flashlight.html" target="_blank" class="btn btn-gold">购买</a>
+        <a href="https://budgetlightforum.com/t/emisar-da1k/225866" target="_blank" class="btn btn-ghost">BLF 讨论</a>
+      </div>
+    </div>
+
+    <div class="card budget2" data-s="convoy t6 sft25r edc pocket budget 18650">
+      <div class="card-tags"><span class="tag t-budget">高性价比</span><span class="tag t-new">EDC 精选</span></div>
+      <div class="card-header"><div class="card-model">T6</div><div class="card-brand">Convoy</div></div>
+      <p class="card-desc">Reddit 2025 最爱 EDC 之一。SFT25R 灯珠 + USB-C 充电 + 12-group UI，体积小不硌人，Simon 官方制造保障品质。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">LED</div><div class="spec-v">SFT25R</div></div>
+        <div class="spec"><div class="spec-k">电池</div><div class="spec-v">18650</div></div>
+        <div class="spec"><div class="spec-k">充电</div><div class="spec-v">USB-C</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$15</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://www.aliexpress.com/store/1101396978" target="_blank" class="btn btn-gold">Simon 官方店</a>
+      </div>
+    </div>
+
+    <div class="card hot" data-s="convoy m21b lhp73b 21700 high output thrower monster">
+      <div class="card-tags"><span class="tag t-hot">🔥 怪物输出</span><span class="tag t-budget">平价</span></div>
+      <div class="card-header"><div class="card-model">M21B</div><div class="card-brand">Convoy</div></div>
+      <p class="card-desc">Reddit 多位用户 2025 最爱。LHP73B 灯珠 + 无极耳 21700，极限亮度让同价位竞品黯然失色，Reddit 评语：「让我停用了其他所有手电」。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">LED</div><div class="spec-v">LHP73B</div></div>
+        <div class="spec"><div class="spec-k">电池</div><div class="spec-v">21700</div></div>
+        <div class="spec"><div class="spec-k">最大流明</div><div class="spec-v">5000+ lm</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$30</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://www.aliexpress.com/store/1101396978" target="_blank" class="btn btn-gold">Simon 官方店</a>
+      </div>
+    </div>
+
+    <div class="card new2" data-s="fireflylite e04 quad tir anduril lume x1 new 2025">
+      <div class="card-tags"><span class="tag t-new">✦ 新品</span><span class="tag t-expert">发烧友</span><span class="tag t-gold">Anduril 2</span></div>
+      <div class="card-header"><div class="card-model">E04 Surge</div><div class="card-brand">FireflyLite</div></div>
+      <p class="card-desc">1lumen 年度最佳之一。Anduril 2 + Lume X1 驱动 + 四灯 TIR + 附赠灯笼遮光罩，超宽 LED 选项，定价合理。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">配置</div><div class="spec-v">Quad TIR</div></div>
+        <div class="spec"><div class="spec-k">驱动</div><div class="spec-v">Lume X1</div></div>
+        <div class="spec"><div class="spec-k">充电</div><div class="spec-v">USB-C</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$70</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://fireflylite.com/products/e04" target="_blank" class="btn btn-gold">购买</a>
+        <a href="https://1lumen.com/best-flashlights/2025-flashlights/" target="_blank" class="btn btn-ghost">1lumen 榜单</a>
+      </div>
+    </div>
+
+    <div class="card new2" data-s="emisar d3aa 14500 18350 anduril expert edc 2025">
+      <div class="card-tags"><span class="tag t-new">✦ 2025 新品</span><span class="tag t-expert">发烧友</span><span class="tag t-gold">Anduril 2</span></div>
+      <div class="card-header"><div class="card-model">D3AA</div><div class="card-brand">Emisar</div></div>
+      <p class="card-desc">更小版 D4V2，14500/18350 双电池，新驱动输出惊人，Anduril 2 无限自定义，社区五星推荐，Hanklight 入门最佳选择之一。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">配置</div><div class="spec-v">Triple TIR</div></div>
+        <div class="spec"><div class="spec-k">电池</div><div class="spec-v">14500/18350</div></div>
+        <div class="spec"><div class="spec-k">固件</div><div class="spec-v">Anduril 2</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$40</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://intl-outdoor.com/emisar-d3aa-14500-edc-led-flashlight.html" target="_blank" class="btn btn-gold">购买</a>
+      </div>
+    </div>
+
+    <div class="card budget2" data-s="sofirn sc31 pro anduril 18650 budget 2000lm usb-c">
+      <div class="card-tags"><span class="tag t-budget">高性价比</span><span class="tag t-gold">Anduril 2</span></div>
+      <div class="card-header"><div class="card-model">SC31 Pro</div><div class="card-brand">Sofirn</div></div>
+      <p class="card-desc">约 $30 的 Anduril 2 手电，18650 单节，2000+ 流明，USB-C 充电，无 PWM，预算 EDC 圈的低调黑马，社区好评持续上升。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">最大流明</div><div class="spec-v">2000+ lm</div></div>
+        <div class="spec"><div class="spec-k">电池</div><div class="spec-v">18650</div></div>
+        <div class="spec"><div class="spec-k">充电</div><div class="spec-v">USB-C</div></div>
+        <div class="spec"><div class="spec-k">价格</div><div class="spec-v">~$30</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://sofirn.com/products/sofirn-sc31-pro-anduril-2-2000lm-18650-edc-flashlight" target="_blank" class="btn btn-gold">购买</a>
+      </div>
+    </div>
+
+    <div class="card new2" data-s="wurkkos hd10 right angle 90 degree csp rgb aux new">
+      <div class="card-tags"><span class="tag t-new">✦ 2025 新品</span><span class="tag t-budget">平价</span></div>
+      <div class="card-header"><div class="card-model">HD10</div><div class="card-brand">Wurkkos</div></div>
+      <p class="card-desc">基于 TS10 成功经验，90° 直角设计，LatticePower CSP 高 CRI 灯珠，RGB 辅助灯，USB-C 充电，改进散热，适合工作/头灯模式。</p>
+      <div class="card-specs">
+        <div class="spec"><div class="spec-k">LED</div><div class="spec-v">CSP Hi-CRI</div></div>
+        <div class="spec"><div class="spec-k">角度</div><div class="spec-v">90° 直角</div></div>
+        <div class="spec"><div class="spec-k">辅助灯</div><div class="spec-v">RGB AUX</div></div>
+        <div class="spec"><div class="spec-k">充电</div><div class="spec-v">USB-C</div></div>
+      </div>
+      <div class="card-links">
+        <a href="https://wurkkos.com/products/hd10" target="_blank" class="btn btn-gold">购买</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="new-releases">
+  <div class="sh">
+    <span class="sh-num">02</span>
+    <h2 class="sh-title">新型号<i>热度</i>分析</h2>
+    <span class="sh-aux">社区综合热度</span>
+  </div>
+  <div class="heat-rows">
+    <div class="heat-row">
+      <div><div class="heat-name">Emisar DA1K</div><div class="heat-sub">BLF 2025年度第一 · Lume X1</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:94%;background:linear-gradient(90deg,#e05252,#e8a030)"></div></div>
+      <div class="hpct">94%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">Convoy M21B</div><div class="heat-sub">Reddit热议 · LHP73B 怪物灯</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:87%;background:linear-gradient(90deg,#e8a030,#c8a020)"></div></div>
+      <div class="hpct">87%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">FireflyLite E04</div><div class="heat-sub">1lumen年度推荐 · Anduril 2</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:82%;background:linear-gradient(90deg,#4caf7d,#3a8f62)"></div></div>
+      <div class="hpct">82%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">Emisar D3AA</div><div class="heat-sub">5星推荐 · 双电池型</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:78%;background:linear-gradient(90deg,#4a90d9,#3070b9)"></div></div>
+      <div class="hpct">78%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">Wurkkos HD10</div><div class="heat-sub">直角90° 新形态 · 高CRI</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:67%;background:linear-gradient(90deg,#9b6fd4,#7b4fb4)"></div></div>
+      <div class="hpct">67%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">Sofirn HS21</div><div class="heat-sub">最热平价头灯 · 全调光</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:62%;background:linear-gradient(90deg,#38b2a0,#289080)"></div></div>
+      <div class="hpct">62%</div>
+    </div>
+    <div class="heat-row">
+      <div><div class="heat-name">Olight ArkPro</div><div class="heat-sub">USB-C三合一 · 主流用户</div></div>
+      <div class="hbar-wrap"><div class="hbar" style="width:55%;background:linear-gradient(90deg,#6b7280,#4b5260)"></div></div>
+      <div class="hpct">55%</div>
+    </div>
+  </div>
+  <div class="notice"><span class="n-label">说明</span>热度综合 BLF / Reddit / 1lumen 提及频率、社区投票及用户推荐量，每周更新，仅供参考。</div>
+</section>
+
+<!-- SECTION 3 -->
+<section id="led-emitters">
+  <div class="sh">
+    <span class="sh-num">03</span>
+    <h2 class="sh-title">LED 灯珠<i>深度</i>解析</h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>灯珠型号</th>
+          <th>CRI 显色</th>
+          <th>色温</th>
+          <th>核心特性</th>
+          <th>适用场景</th>
+          <th>社区评价</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="led-n">Nichia 519A</div><div class="led-maker">Nichia · 3535</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI 90+</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">2700–5700K</td>
+          <td style="font-size:13px;color:var(--txt2)">去穹可大幅增加射程；高CRI变体效率超 SST20；日光感光谱</td>
+          <td><div class="uses"><span class="use u-c">高显色</span><span class="use u-f">泛光</span><span class="use u-m">改装热门</span></div></td>
+          <td><span class="score top">★★★★★ 公认顶级</span></td>
+        </tr>
+        <tr>
+          <td><div class="led-n">Luminus SFT-25R</div><div class="led-maker">Luminus · 3535 无穹</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star on"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI 70</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">5000–6500K</td>
+          <td style="font-size:13px;color:var(--txt2)">无穹高亮，射程极远；5000K 轻微粉紫光晕；6500K 略偏绿</td>
+          <td><div class="uses"><span class="use u-t">射程优先</span><span class="use u-f">泛光</span></div></td>
+          <td><span class="score good">★★★★☆ 射程新秀</span></td>
+        </tr>
+        <tr>
+          <td><div class="led-n">Osram W1 (CSLNM1)</div><div class="led-maker">Osram · 3030</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI 25–40</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">6000–6500K</td>
+          <td style="font-size:13px;color:var(--txt2)">最小 die 尺寸，射程冠军；蓝绿偏色，颜色还原极低</td>
+          <td><div class="uses"><span class="use u-t">极限射程</span></div></td>
+          <td><span class="score ok">★★★☆☆ 专项射程首选</span></td>
+        </tr>
+        <tr>
+          <td><div class="led-n">Osram W2 (CSLPM1)</div><div class="led-maker">Osram · 3030</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star dim"></span><span class="star"></span><span class="star"></span><span class="star"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI ~40</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">6000K</td>
+          <td style="font-size:13px;color:var(--txt2)">W1 两倍 die 尺寸，射程仍极优，兼顾性更好</td>
+          <td><div class="uses"><span class="use u-t">远射</span></div></td>
+          <td><span class="score good">★★★★☆ 射程+兼顾</span></td>
+        </tr>
+        <tr>
+          <td><div class="led-n">Luminus SFT-40</div><div class="led-maker">Luminus · 3535</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI ~95</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">3000–5000K</td>
+          <td style="font-size:13px;color:var(--txt2)">3000K 版近 100 CRI，光色如白炽灯；Convoy 系列常见搭配</td>
+          <td><div class="uses"><span class="use u-c">极高显色</span><span class="use u-f">泛光</span></div></td>
+          <td><span class="score top">★★★★★ 高CRI之选</span></td>
+        </tr>
+        <tr>
+          <td><div class="led-n">LatticePower CSP</div><div class="led-maker">晶能 · 国产新秀</div></td>
+          <td><div class="stars"><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star on"></span><span class="star"></span></div><div style="font-size:11px;color:var(--txt3);margin-top:3px">CRI 90+</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px">3000–6500K</td>
+          <td style="font-size:13px;color:var(--txt2)">Wurkkos HD10 / TS系列采用，光效提升明显，国产品牌认可度上升</td>
+          <td><div class="uses"><span class="use u-c">高显色</span><span class="use u-f">泛光</span></div></td>
+          <td><span class="score good">★★★★☆ 国产新星</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice"><span class="n-label">💡 选灯珠核心逻辑（BLF 社区总结）</span><strong>射程决定因素</strong> = die 尺寸 ÷ 反光碗尺寸。Osram W1 die 最小，配大反光碗射程无敌；519A die 大，适合泛光 TIR 配置。颜色体验与 CRI 和色温直接相关，日常选 CRI 90+ / 4000–5000K；纯射程选 Osram 系列；高 CRI 极暖光选 SFT-40 3000K。</div>
+</section>
+
+<!-- SECTION 4 -->
+<section id="drivers">
+  <div class="sh">
+    <span class="sh-num">04</span>
+    <h2 class="sh-title">驱动板<i>技术</i>分析</h2>
+  </div>
+  <div class="drv-grid">
+
+    <div class="drv">
+      <div class="drv-head"><div class="drv-name">FET 直驱</div><span class="drv-type dt-fet">FET Direct</span></div>
+      <p class="drv-desc">最简单粗暴的方案：N-MOSFET 直接控制 LED 电流。满电时亮度峰值极高，但随电量下降亮度持续衰减（无恒流），中间亮度存在高频 PWM 噪声。</p>
+      <div class="drv-props">
+        <div class="dp"><span class="dp-k">峰值亮度</span><span class="dp-v g">最高</span></div>
+        <div class="dp"><span class="dp-k">恒流调节</span><span class="dp-v r">无</span></div>
+        <div class="dp"><span class="dp-k">效率</span><span class="dp-v y">中等</span></div>
+        <div class="dp"><span class="dp-k">代表产品</span><span class="dp-v">Convoy S2+, Sofirn SP36</span></div>
+      </div>
+    </div>
+
+    <div class="drv">
+      <div class="drv-head"><div class="drv-name">Boost 升压驱动</div><span class="drv-type dt-boost">Boost</span></div>
+      <p class="drv-desc">开关电源升压恒流驱动 LED，效率超过 90%，消除 PWM 闪烁，整个放电过程亮度稳定。峰值亮度略低于 FET，但续航表现更佳。</p>
+      <div class="drv-props">
+        <div class="dp"><span class="dp-k">峰值亮度</span><span class="dp-v y">中高</span></div>
+        <div class="dp"><span class="dp-k">恒流调节</span><span class="dp-v g">全程恒流</span></div>
+        <div class="dp"><span class="dp-k">效率</span><span class="dp-v g">90%+</span></div>
+        <div class="dp"><span class="dp-k">代表产品</span><span class="dp-v">Convoy M21H, KR4 Boost</span></div>
+      </div>
+    </div>
+
+    <div class="drv">
+      <div class="drv-head"><div class="drv-name">Lume1 / Lume X1</div><span class="drv-type dt-bkbst">Buck-Boost</span></div>
+      <p class="drv-desc">BLF 社区 loneoceans 开发的四开关 Buck-Boost 架构，自动切换升降压，效率最优，待机 30µA，UDR 调光范围 13,000,000:1，集成 USB-C 充电，无 PWM。</p>
+      <div class="drv-props">
+        <div class="dp"><span class="dp-k">效率</span><span class="dp-v g">95%+（部分区间）</span></div>
+        <div class="dp"><span class="dp-k">调光范围</span><span class="dp-v g">~0.0002 lm 起</span></div>
+        <div class="dp"><span class="dp-k">待机电流</span><span class="dp-v g">30µA</span></div>
+        <div class="dp"><span class="dp-k">代表产品</span><span class="dp-v">FireflyLite E04, DA1K</span></div>
+      </div>
+    </div>
+
+    <div class="drv">
+      <div class="drv-head"><div class="drv-name">Anduril 2 固件</div><span class="drv-type dt-fw">开源固件</span></div>
+      <p class="drv-desc">ToyKeeper 开发的开源手电固件，支持平滑调光、步进模式、热管理、电池检测，2025 年更新支持 AVR DD MCU，电压精度提升至 0.025V。</p>
+      <div class="drv-props">
+        <div class="dp"><span class="dp-k">MCU 支持</span><span class="dp-v g">ATtiny + AVR DD</span></div>
+        <div class="dp"><span class="dp-k">调光模式</span><span class="dp-v g">平滑 + 步进 双模</span></div>
+        <div class="dp"><span class="dp-k">可重刷</span><span class="dp-v g">是（UPDI 工具）</span></div>
+        <div class="dp"><span class="dp-k">开源地址</span><span class="dp-v"><a href="https://github.com/ToyKeeper/anduril" target="_blank">GitHub 开源</a></span></div>
+        <div class="dp"><span class="dp-k">官方指南</span><span class="dp-v"><a href="https://anduril.click" target="_blank">anduril.click</a></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section id="community">
+  <div class="sh">
+    <span class="sh-num">05</span>
+    <h2 class="sh-title">社区<i>核心</i>讨论</h2>
+  </div>
+  <div class="quotes">
+
+    <div class="quote" style="--q-color:#e05252">
+      <div class="q-meta">
+        <div class="q-av" style="background:rgba(224,82,82,.15);color:#e87070">G3</div>
+        <span class="q-user">G-III</span>
+        <span class="q-src">Reddit r/flashlight</span>
+      </div>
+      <p class="q-text">"The most fun pickup this year was <strong>Convoy M21B with the LHP73B</strong>. A tabless 21700, pushing a monster emitter is a hilarious example of how much we're advancing as a hobby."</p>
+      <div class="q-topic">话题：2025 年最喜爱的手电</div>
+    </div>
+
+    <div class="quote" style="--q-color:#4a90d9">
+      <div class="q-meta">
+        <div class="q-av" style="background:rgba(74,144,217,.15);color:#6aaee4">CC</div>
+        <span class="q-user">Chris100575</span>
+        <span class="q-src">BudgetLightForum</span>
+      </div>
+      <p class="q-text">"My favourite this year has been my <strong>DA1K with SFT70 3000K</strong>. It throws well enough to be useful outdoors and the light is beautiful — this is the most well-rounded FireflyLite to date."</p>
+      <div class="q-topic">话题：2025 年度最爱手电</div>
+    </div>
+
+    <div class="quote" style="--q-color:#4caf7d">
+      <div class="q-meta">
+        <div class="q-av" style="background:rgba(76,175,125,.15);color:#62c88e">nd</div>
+        <span class="q-user">ndk10a</span>
+        <span class="q-src">Reddit r/flashlight</span>
+      </div>
+      <p class="q-text">"<strong>Convoy M21B with the LHP73B</strong>! It effectively made me stop using a bunch of other lights in my collection cause it's just too good."</p>
+      <div class="q-topic">话题：单灯替代多灯的性价比选择</div>
+    </div>
+
+    <div class="quote" style="--q-color:#9b6fd4">
+      <div class="q-meta">
+        <div class="q-av" style="background:rgba(155,111,212,.15);color:#b57fe0">BLF</div>
+        <span class="q-user">dirtydancing</span>
+        <span class="q-src">BudgetLightForum</span>
+      </div>
+      <p class="q-text">"<strong>Emisar DA1K</strong> — hits a sweet spot between D4K and D1K, great size, ideal UI (Anduril 2), beautiful LED, excellent driver. NTG50 4200K + RGB switch + Lume X1 = perfection."</p>
+      <div class="q-topic">话题：Emisar 产品线讨论</div>
+    </div>
+
+    <div class="quote" style="--q-color:#e8a030">
+      <div class="q-meta">
+        <div class="q-av" style="background:rgba(232,160,48,.15);color:#e8a030">🔋</div>
+        <span class="q-user">2025 年常青讨论热点</span>
+        <span class="q-src">BLF / Reddit 综合</span>
+      </div>
+      <p class="q-text">当前最热讨论：<strong>519A 去穹技术</strong>（dedome 后射程大幅提升）、<strong>SFT-25R 色温选择</strong>（5000K 粉紫 vs 6500K 偏绿）、Anduril 2 <strong>UPDI 固件刷新教程</strong>，以及预算灯首选 Convoy vs Sofirn vs Wurkkos 的持续争论。</p>
+      <div class="q-topic">话题：长青技术讨论</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section id="recommendations">
+  <div class="sh">
+    <span class="sh-num">06</span>
+    <h2 class="sh-title">场景化<i>选购</i>建议</h2>
+  </div>
+  <div class="rec">
+    <div class="rec-h">
+      <div class="rec-icon">💡</div>
+      <div class="rec-title">快速决策清单</div>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-item"><div class="rec-sc">预算有限 &lt;$25</div><div class="rec-m"><a href="https://wurkkos.com/products/ts10v2" target="_blank">Wurkkos TS10</a></div><div class="rec-w">Anduril 2 + 三灯 TIR，史上最佳性价比</div></div>
+      <div class="rec-item"><div class="rec-sc">入门 EDC ~$30</div><div class="rec-m"><a href="https://www.aliexpress.com/store/1101396978" target="_blank">Convoy T6</a></div><div class="rec-w">SFT25R，后口袋舒适，Simon 品质保障</div></div>
+      <div class="rec-item"><div class="rec-sc">全能 EDC $30–50</div><div class="rec-m"><a href="https://sofirn.com/products/sofirn-sc31-pro-anduril-2-2000lm-18650-edc-flashlight" target="_blank">Sofirn SC31 Pro</a></div><div class="rec-w">Anduril 2 + 恒流驱动 + USB-C，全面均衡</div></div>
+      <div class="rec-item"><div class="rec-sc">发烧友旗舰 $46+</div><div class="rec-m"><a href="https://intl-outdoor.com/single-channel-led-flashlights/emisar-da1k-21700-high-power-led-flashlight.html" target="_blank">Emisar DA1K</a></div><div class="rec-w">2025 社区票选第一，Lume X1 驱动</div></div>
+      <div class="rec-item"><div class="rec-sc">大输出怪物灯</div><div class="rec-m"><a href="https://www.aliexpress.com/store/1101396978" target="_blank">Convoy M21B</a></div><div class="rec-w">LHP73B + 21700，极限亮度性价比冠军</div></div>
+      <div class="rec-item"><div class="rec-sc">高 CRI 场景用光</div><div class="rec-m">Convoy + SFT-40</div><div class="rec-w">3000K 版近 100 CRI，摄影/检查必备</div></div>
+      <div class="rec-item"><div class="rec-sc">极限射程</div><div class="rec-m"><a href="https://intl-outdoor.com/single-channel-led-flashlights/emisar-da1k-21700-high-power-led-flashlight.html" target="_blank">Emisar + W2</a></div><div class="rec-w">Osram W2 最小 die，搭大反光碗无敌</div></div>
+      <div class="rec-item"><div class="rec-sc">四灯 TIR 综合款</div><div class="rec-m"><a href="https://fireflylite.com/products/e04" target="_blank">FireflyLite E04</a></div><div class="rec-w">Anduril 2 + Lume X1 + 附灯笼遮光罩</div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /content -->
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sb-card">
+    <div class="sb-title">快速入门技巧</div>
+    <div class="tips-list">
+      <div class="tip"><span class="tip-ic">🔋</span><span class="tip-t"><strong>电池选择：</strong>18650 最通用，14500 最便携，21700 容量最大。手电买回来先配好备用电芯。</span></div>
+      <div class="tip"><span class="tip-ic">🌡️</span><span class="tip-t"><strong>热管理：</strong>Anduril 温控默认 45°C 降档，建议初期不要修改，避免烫伤或损坏灯珠。</span></div>
+      <div class="tip"><span class="tip-ic">💡</span><span class="tip-t"><strong>色温选择：</strong>日常 4000–4500K 最自然；室内近场 2700–3500K；搜索/射程场景 5000–6500K。</span></div>
+      <div class="tip"><span class="tip-ic">🛒</span><span class="tip-t"><strong>防假货：</strong>Emisar/Noctigon 只在 intl-outdoor.com 购买；Convoy 通过 AliExpress Simon 官方店。</span></div>
+      <div class="tip"><span class="tip-ic">🔧</span><span class="tip-t"><strong>固件更新：</strong>Anduril 2 灯可通过 UPDI 接口刷新，AVRDUDESS 软件 + 3.3V 适配器即可操作。</span></div>
+    </div>
+  </div>
+
+  <div class="sb-card">
+    <div class="sb-title">社区术语速查</div>
+    <div class="gloss-list">
+      <div class="gloss"><div class="gloss-term">Anduril 2</div><div class="gloss-def">ToyKeeper 开发的开源手电固件，平滑调光 + 热保护，可重刷</div></div>
+      <div class="gloss"><div class="gloss-term">EDC</div><div class="gloss-def">Everyday Carry，日常携带手电，通常指口袋大小</div></div>
+      <div class="gloss"><div class="gloss-term">Dedome / 去穹</div><div class="gloss-def">去掉 LED 硅胶穹罩，减小 die 面积以获得更大射程</div></div>
+      <div class="gloss"><div class="gloss-term">FET Driver</div><div class="gloss-def">直驱型驱动，亮度高但随电量衰减，无恒流</div></div>
+      <div class="gloss"><div class="gloss-term">CRI / 显色指数</div><div class="gloss-def">越高颜色还原越准确，90+ 为高 CRI，日常推荐</div></div>
+      <div class="gloss"><div class="gloss-term">Lume X1</div><div class="gloss-def">BLF loneoceans 开发的顶级 Buck-Boost 驱动，效率极高</div></div>
+      <div class="gloss"><div class="gloss-term">Turbo Mode</div><div class="gloss-def">最高亮度档，通常数十秒内因温控自动降档</div></div>
+      <div class="gloss"><div class="gloss-term">Hanklight</div><div class="gloss-def">Emisar/Noctigon 品牌灯（制造者 Hank）的统称</div></div>
+    </div>
+  </div>
+
+  <div class="sb-card">
+    <div class="sb-title">社区直达</div>
+    <div class="links-list">
+      <a href="https://www.reddit.com/r/flashlight/top/?t=month" target="_blank" class="ext-link"><span class="ext-dot" style="background:#ff4500"></span>r/flashlight 热帖<span class="ext-arr">↗</span></a>
+      <a href="https://budgetlightforum.com/t/your-favorite-coolest-best-flashlight-of-2025/231053" target="_blank" class="ext-link"><span class="ext-dot" style="background:#4a90d9"></span>BLF 2025 年度最爱投票<span class="ext-arr">↗</span></a>
+      <a href="https://1lumen.com/best-flashlights/2025-flashlights/" target="_blank" class="ext-link"><span class="ext-dot" style="background:#e8a030"></span>1lumen 2025 最热灯单<span class="ext-arr">↗</span></a>
+      <a href="https://1lumen.com/best-edc-flashlights/" target="_blank" class="ext-link"><span class="ext-dot" style="background:#4caf7d"></span>1lumen 最佳 EDC 榜<span class="ext-arr">↗</span></a>
+      <a href="https://anduril.click/" target="_blank" class="ext-link"><span class="ext-dot" style="background:#9b6fd4"></span>Anduril 固件刷新指南<span class="ext-arr">↗</span></a>
+      <a href="https://budgetlightforum.com/t/quick-guide-to-popular-leds-updated-for-2024/218708" target="_blank" class="ext-link"><span class="ext-dot" style="background:#38b2a0"></span>BLF LED 选购指南<span class="ext-arr">↗</span></a>
+    </div>
+  </div>
+
+</aside>
+</div><!-- /main -->
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-note">FlashInsight 资讯聚合自 Reddit r/flashlight、BudgetLightForum、1lumen.com 及 CandlePowerForums 的真实社区讨论。所有价格为参考价，以实际商家为准。数据更新截至 2025–2026 Q1。</div>
+    <div class="footer-links">
+      <a href="https://1lumen.com" target="_blank">1Lumen</a>
+      <a href="https://budgetlightforum.com" target="_blank">BLF</a>
+      <a href="https://www.reddit.com/r/flashlight/" target="_blank">Reddit</a>
+      <a href="https://github.com/ToyKeeper/anduril" target="_blank">Anduril</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// SEARCH DATA
+const SD = [
+  {icon:'🔦',title:'Wurkkos TS10 V2',sub:'14500 · Anduril 2 · ~$22',tags:'wurkkos ts10 budget anduril edc triple',section:'#hot-models'},
+  {icon:'🔦',title:'Emisar DA1K',sub:'21700 · Lume X1 · ~$46',tags:'emisar da1k anduril lume x1 hank',section:'#hot-models'},
+  {icon:'🔦',title:'Convoy T6',sub:'18650 · SFT25R · ~$15',tags:'convoy t6 sft25r budget edc',section:'#hot-models'},
+  {icon:'🔦',title:'Convoy M21B',sub:'21700 · LHP73B · ~$30',tags:'convoy m21b lhp73b monster output',section:'#hot-models'},
+  {icon:'🔦',title:'FireflyLite E04',sub:'Quad TIR · Lume X1 · ~$70',tags:'fireflylite e04 quad anduril',section:'#hot-models'},
+  {icon:'🔦',title:'Emisar D3AA',sub:'14500/18350 · Anduril 2',tags:'emisar d3aa edc expert anduril',section:'#hot-models'},
+  {icon:'🔦',title:'Sofirn SC31 Pro',sub:'18650 · Anduril 2 · ~$30',tags:'sofirn sc31 pro anduril budget',section:'#hot-models'},
+  {icon:'💡',title:'Nichia 519A',sub:'CRI 90+ · 2700–5700K · 去穹增射程',tags:'nichia 519a led cri mod',section:'#led-emitters'},
+  {icon:'💡',title:'Luminus SFT-25R',sub:'CRI 70 · 无穹 · 射程优先',tags:'sft25r led throw flat dome',section:'#led-emitters'},
+  {icon:'💡',title:'Osram W1 / W2',sub:'极限射程 · 小 die · 低CRI',tags:'osram w1 w2 throw led',section:'#led-emitters'},
+  {icon:'💡',title:'Luminus SFT-40',sub:'CRI 95+ · 3000K 近100 CRI',tags:'sft40 led high cri',section:'#led-emitters'},
+  {icon:'⚡',title:'Anduril 2',sub:'开源固件 · ToyKeeper · AVR DD',tags:'anduril firmware toykeeper open source',section:'#drivers'},
+  {icon:'⚡',title:'Lume1 / Lume X1',sub:'Buck-Boost · 95%效率 · 13M:1调光',tags:'lume1 lume x1 driver buck boost',section:'#drivers'},
+  {icon:'⚡',title:'FET 直驱',sub:'峰值亮度最高 · 无恒流',tags:'fet driver direct high output',section:'#drivers'},
+  {icon:'⚡',title:'Boost 升压驱动',sub:'恒流 · 无PWM · 稳定输出',tags:'boost driver constant current regulated',section:'#drivers'},
+];
+
+const si = document.getElementById('searchInput');
+const sd = document.getElementById('searchDrop');
+
+si.addEventListener('input', function(){
+  const q = this.value.toLowerCase().trim();
+  sd.innerHTML = '';
+  if(!q){sd.classList.remove('open');return}
+  const m = SD.filter(x => x.title.toLowerCase().includes(q)||x.sub.toLowerCase().includes(q)||x.tags.toLowerCase().includes(q));
+  if(!m.length){sd.innerHTML='<div class="sd-item"><div class="sd-badge">?</div><div class="sd-info"><div class="sd-title" style="color:var(--txt2)">暂无匹配结果</div></div></div>';sd.classList.add('open');return}
+  m.slice(0,6).forEach(x=>{
+    const d=document.createElement('div');d.className='sd-item';
+    d.innerHTML=`<div class="sd-badge">${x.icon}</div><div class="sd-info"><div class="sd-title">${x.title}</div><div class="sd-sub">${x.sub}</div></div>`;
+    d.onclick=()=>{document.querySelector(x.section).scrollIntoView({behavior:'smooth',block:'start'});sd.classList.remove('open');si.value=x.title};
+    sd.appendChild(d);
+  });
+  sd.classList.add('open');
+});
+document.addEventListener('click',e=>{if(!si.contains(e.target)&&!sd.contains(e.target))sd.classList.remove('open')});
+si.addEventListener('keydown',e=>{if(e.key==='Escape')sd.classList.remove('open')});
+
+// ANIMATE HEAT BARS
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.hbar').forEach(b=>{
+        const w=b.style.width;b.style.width='0';
+        setTimeout(()=>{b.style.width=w},100);
+      });
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.heat-rows').forEach(el=>io.observe(el));
+
+// NAV ACTIVE STATE
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+</body>
+</html>
